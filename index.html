@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amora Global | Your Bridge to China</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@400;700&family=Caudex:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #fab143;
+    --gold-light: #efc7a4;
+    --crimson: #7c0000;
+    --crimson-dark: #5a0000;
+    --cream: #FBF5ED;
+    --brown: #5B4D43;
+    --copper: #B66452;
+    --amber: #A2672D;
+    --white: #ffffff;
+    --text-dark: #1a0a00;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Caudex', Georgia, serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 3rem;
+    background: rgba(124, 0, 0, 0.97);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(250, 177, 67, 0.25);
+    transition: padding 0.3s;
+  }
+  nav.scrolled { padding: 0.6rem 3rem; }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+  }
+  .nav-logo-mark {
+    width: 42px; height: 42px;
+    border: 2px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    transform: rotate(45deg);
+  }
+  .nav-logo-mark span { transform: rotate(-45deg); }
+  .nav-logo-text {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    letter-spacing: 0.15em;
+    color: var(--white);
+    font-weight: 600;
+  }
+  .nav-logo-text small {
+    display: block;
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    color: var(--gold-light);
+    font-weight: 400;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--gold-light);
+    text-decoration: none;
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--crimson-dark) !important;
+    padding: 0.5rem 1.25rem;
+    font-weight: 700 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; color: var(--crimson-dark) !important; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0d0000 0%, var(--crimson-dark) 40%, #3a0000 70%, #0d0000 100%);
+  }
+
+  .hero-bg-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.06;
+    background-image:
+      repeating-linear-gradient(45deg, var(--gold) 0px, var(--gold) 1px, transparent 1px, transparent 60px),
+      repeating-linear-gradient(-45deg, var(--gold) 0px, var(--gold) 1px, transparent 1px, transparent 60px);
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(250,177,67,0.15) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse 4s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+    50% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+  }
+
+  .hero-content {
+    position: relative;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    max-width: 900px;
+    animation: fadeUp 1s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.5em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 1s 0.2s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+
+  .hero-title .accent { color: var(--gold); }
+
+  .hero-subtitle {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.9rem, 2vw, 1.3rem);
+    letter-spacing: 0.4em;
+    color: var(--gold-light);
+    margin-bottom: 2.5rem;
+    animation: fadeUp 1s 0.4s ease both;
+  }
+
+  .hero-divider {
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 2.5rem;
+    animation: fadeUp 1s 0.5s ease both;
+  }
+
+  .hero-desc {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.75);
+    max-width: 680px;
+    margin: 0 auto 3rem;
+    animation: fadeUp 1s 0.6s ease both;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeUp 1s 0.7s ease both;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--crimson-dark);
+    padding: 1rem 2.5rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-primary:hover {
+    background: var(--white);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(250,177,67,0.4);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--gold-light);
+    padding: 1rem 2.5rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid rgba(250,177,67,0.4);
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-secondary:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    animation: fadeUp 1s 1s ease both;
+  }
+  .hero-scroll span {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(250,177,67,0.6), transparent);
+    animation: scrollDrop 2s ease-in-out infinite;
+  }
+  @keyframes scrollDrop {
+    0% { transform: scaleY(0); transform-origin: top; opacity: 1; }
+    50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+    100% { transform: scaleY(1); transform-origin: top; opacity: 0; }
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 6rem 2rem; }
+
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  .section-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-divider {
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin-bottom: 2rem;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--white);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-text p {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: var(--brown);
+    margin-bottom: 1.5rem;
+  }
+
+  .about-badges {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .badge {
+    background: var(--cream);
+    border-left: 3px solid var(--gold);
+    padding: 1rem 1.25rem;
+  }
+  .badge-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .badge-value {
+    font-family: 'Cinzel', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--crimson);
+  }
+
+  .about-visual {
+    position: relative;
+  }
+  .about-box {
+    background: linear-gradient(135deg, var(--crimson-dark), var(--crimson));
+    padding: 3rem;
+    position: relative;
+  }
+  .about-box::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border: 1px solid rgba(250,177,67,0.3);
+    pointer-events: none;
+  }
+  .rep-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+  .rep-items { list-style: none; }
+  .rep-items li {
+    color: rgba(255,255,255,0.85);
+    font-size: 0.95rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid rgba(250,177,67,0.15);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    line-height: 1.5;
+  }
+  .rep-items li::before {
+    content: '✦';
+    color: var(--gold);
+    font-size: 0.6rem;
+    flex-shrink: 0;
+  }
+
+  .not-badges {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+  .not-badge {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 0.5rem 1rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.5);
+    text-decoration: line-through;
+  }
+
+  /* ── PILLARS ── */
+  #pillars {
+    background: var(--cream);
+  }
+
+  .pillars-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 4rem;
+  }
+  .pillars-header .section-divider { margin: 0 auto 2rem; }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: rgba(124,0,0,0.1);
+  }
+
+  .pillar {
+    background: var(--white);
+    padding: 3rem 2.5rem;
+    position: relative;
+    transition: transform 0.3s;
+  }
+  .pillar:hover { transform: translateY(-6px); z-index: 1; box-shadow: 0 20px 60px rgba(124,0,0,0.15); }
+
+  .pillar-number {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 4rem;
+    color: rgba(124,0,0,0.06);
+    line-height: 1;
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+  }
+
+  .pillar-icon {
+    width: 50px; height: 50px;
+    border: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.3rem;
+  }
+
+  .pillar h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    margin-bottom: 1.25rem;
+    line-height: 1.4;
+  }
+
+  .pillar ul {
+    list-style: none;
+  }
+  .pillar ul li {
+    font-size: 0.9rem;
+    color: var(--brown);
+    padding: 0.4rem 0;
+    padding-left: 1rem;
+    position: relative;
+    line-height: 1.5;
+  }
+  .pillar ul li::before {
+    content: '—';
+    color: var(--gold);
+    position: absolute;
+    left: 0;
+    font-size: 0.7rem;
+  }
+
+  /* ── INDUSTRIES ── */
+  #industries {
+    background: linear-gradient(135deg, var(--crimson-dark) 0%, #3a0000 100%);
+    color: var(--white);
+  }
+
+  .industries-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 3rem;
+  }
+  .industries-header .section-title { color: var(--white); }
+  .industries-header .section-divider { margin: 0 auto 2rem; }
+
+  .industries-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .industry-card {
+    border: 1px solid rgba(250,177,67,0.2);
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .industry-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.3s;
+    z-index: 0;
+  }
+  .industry-card:hover::before { transform: scaleY(1); }
+  .industry-card:hover { border-color: var(--gold); }
+  .industry-card:hover .industry-name { color: var(--crimson-dark); }
+  .industry-card:hover .industry-icon { color: var(--crimson-dark); }
+  .industry-card:hover p { color: var(--crimson-dark); }
+
+  .industry-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--gold);
+    position: relative;
+    z-index: 1;
+    transition: color 0.3s;
+  }
+
+  .industry-name {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 0.75rem;
+    position: relative;
+    z-index: 1;
+    transition: color 0.3s;
+  }
+
+  .industry-card p {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.6;
+    position: relative;
+    z-index: 1;
+    transition: color 0.3s;
+  }
+
+  /* ── PRICING ── */
+  #pricing {
+    background: var(--white);
+  }
+
+  .pricing-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 4rem;
+  }
+  .pricing-header .section-divider { margin: 0 auto 2rem; }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .pricing-card {
+    border: 1px solid rgba(124,0,0,0.12);
+    padding: 2.5rem 2rem;
+    position: relative;
+    transition: all 0.3s;
+  }
+  .pricing-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(124,0,0,0.1);
+  }
+
+  .pricing-card.featured {
+    background: var(--crimson);
+    border-color: transparent;
+    color: var(--white);
+  }
+  .pricing-card.featured:hover { box-shadow: 0 20px 60px rgba(124,0,0,0.35); }
+
+  .pricing-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--gold);
+    color: var(--crimson-dark);
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.3rem 1rem;
+    white-space: nowrap;
+  }
+
+  .pricing-tier {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  .pricing-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: inherit;
+    margin-bottom: 1.5rem;
+  }
+  .pricing-card:not(.featured) .pricing-name { color: var(--crimson); }
+
+  .pricing-price {
+    margin-bottom: 0.5rem;
+  }
+  .pricing-price .amount {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: inherit;
+  }
+  .pricing-card:not(.featured) .amount { color: var(--text-dark); }
+  .pricing-card.featured .amount { color: var(--gold); }
+
+  .pricing-price .period {
+    font-size: 0.85rem;
+    color: rgba(0,0,0,0.5);
+  }
+  .pricing-card.featured .period { color: rgba(255,255,255,0.6); }
+
+  .pricing-desc {
+    font-size: 0.85rem;
+    color: var(--copper);
+    margin-bottom: 2rem;
+    font-style: italic;
+  }
+  .pricing-card.featured .pricing-desc { color: rgba(255,255,255,0.7); }
+
+  .pricing-divider {
+    height: 1px;
+    background: rgba(124,0,0,0.1);
+    margin-bottom: 1.5rem;
+  }
+  .pricing-card.featured .pricing-divider { background: rgba(255,255,255,0.2); }
+
+  .pricing-features { list-style: none; margin-bottom: 2rem; }
+  .pricing-features li {
+    font-size: 0.875rem;
+    padding: 0.5rem 0;
+    padding-left: 1.25rem;
+    position: relative;
+    color: var(--brown);
+    line-height: 1.5;
+  }
+  .pricing-card.featured .pricing-features li { color: rgba(255,255,255,0.85); }
+  .pricing-features li::before {
+    content: '✦';
+    color: var(--gold);
+    font-size: 0.55rem;
+    position: absolute;
+    left: 0;
+    top: 0.6rem;
+  }
+
+  .pricing-commission {
+    background: rgba(250,177,67,0.1);
+    border: 1px solid rgba(250,177,67,0.3);
+    padding: 0.75rem 1rem;
+    font-size: 0.8rem;
+    color: var(--amber);
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.05em;
+  }
+  .pricing-card.featured .pricing-commission {
+    background: rgba(255,255,255,0.1);
+    color: var(--gold);
+  }
+
+  /* Add-ons table */
+  .addons-section {
+    margin-top: 4rem;
+    border: 1px solid rgba(124,0,0,0.1);
+    overflow: hidden;
+  }
+  .addons-header {
+    background: var(--crimson);
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .addons-header h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+  .addons-header span {
+    font-family: 'Caudex', serif;
+    font-size: 0.8rem;
+    color: var(--gold-light);
+    font-style: italic;
+  }
+
+  .addons-table { width: 100%; border-collapse: collapse; }
+  .addons-table th {
+    background: var(--cream);
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--brown);
+    padding: 0.875rem 1.5rem;
+    text-align: left;
+    font-weight: 700;
+  }
+  .addons-table td {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid rgba(124,0,0,0.06);
+    font-size: 0.9rem;
+    color: var(--brown);
+    vertical-align: top;
+  }
+  .addons-table td:first-child {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--crimson);
+    letter-spacing: 0.05em;
+  }
+  .addons-table td .sub {
+    display: block;
+    font-family: 'Caudex', serif;
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: var(--copper);
+    font-style: italic;
+    margin-top: 0.2rem;
+    letter-spacing: 0;
+  }
+  .addons-table td:last-child {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.95rem;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+  .addons-table tr:last-child td { border-bottom: none; }
+  .addons-table tr:nth-child(even) td { background: rgba(251,245,237,0.5); }
+
+  /* ── HOW IT WORKS ── */
+  #how {
+    background: var(--cream);
+  }
+
+  .how-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 4rem;
+  }
+  .how-header .section-divider { margin: 0 auto 2rem; }
+
+  .steps {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .steps::before {
+    content: '';
+    position: absolute;
+    left: 28px;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  .step {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    position: relative;
+  }
+
+  .step-num {
+    width: 56px;
+    height: 56px;
+    border: 2px solid var(--gold);
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-content {
+    padding-top: 0.5rem;
+    flex: 1;
+  }
+
+  .step-content h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--crimson);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .step-content p {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--brown);
+  }
+
+  /* ── TESTIMONIAL ── */
+  #testimonial {
+    background: var(--crimson-dark);
+    text-align: center;
+    padding: 5rem 2rem;
+  }
+
+  .quote-mark {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 5rem;
+    color: rgba(250,177,67,0.2);
+    line-height: 1;
+    margin-bottom: -1rem;
+  }
+
+  .quote-text {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    font-style: italic;
+    line-height: 1.9;
+    color: rgba(255,255,255,0.85);
+    max-width: 700px;
+    margin: 0 auto 2rem;
+  }
+
+  .quote-author {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--white);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .contact-info h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 700;
+    color: var(--crimson);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .contact-info p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--brown);
+    margin-bottom: 2.5rem;
+  }
+
+  .contact-details { list-style: none; }
+  .contact-details li {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .contact-icon {
+    width: 36px; height: 36px;
+    border: 1px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+  .contact-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+  .contact-value {
+    font-size: 0.9rem;
+    color: var(--brown);
+    text-decoration: none;
+  }
+  .contact-value:hover { color: var(--crimson); }
+
+  .contact-form {
+    background: var(--cream);
+    padding: 3rem;
+  }
+
+  .contact-form h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    margin-bottom: 2rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .form-group {
+    margin-bottom: 1.25rem;
+  }
+
+  .form-group label {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--brown);
+    margin-bottom: 0.4rem;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: var(--white);
+    border: 1px solid rgba(124,0,0,0.15);
+    padding: 0.75rem 1rem;
+    font-family: 'Caudex', serif;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold);
+  }
+
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  .form-submit {
+    width: 100%;
+    background: var(--crimson);
+    color: var(--white);
+    padding: 1rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 0.5rem;
+  }
+  .form-submit:hover {
+    background: var(--crimson-dark);
+    box-shadow: 0 8px 30px rgba(124,0,0,0.3);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0d0000;
+    padding: 3rem 2rem 1.5rem;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(250,177,67,0.1);
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+
+  .footer-brand p {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.45);
+    max-width: 280px;
+    margin-top: 1rem;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 4rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-col h4 {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.5rem; }
+  .footer-col ul a {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.45);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-col ul a:hover { color: var(--gold-light); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-bottom p { font-size: 0.78rem; }
+
+  .footer-social {
+    display: flex;
+    gap: 1rem;
+  }
+  .footer-social a {
+    width: 32px; height: 32px;
+    border: 1px solid rgba(250,177,67,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    font-size: 0.75rem;
+    transition: all 0.2s;
+  }
+  .footer-social a:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .pillars-grid, .industries-grid, .pricing-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .about-badges { grid-template-columns: 1fr 1fr; }
+    .footer-top { flex-direction: column; }
+    .footer-links { gap: 2rem; }
+  }
+
+  @media (max-width: 600px) {
+    section { padding: 4rem 1.5rem; }
+    .about-badges { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-mark"><span>AG</span></div>
+    <div class="nav-logo-text">
+      Amora Global
+      <small>Your Bridge to China</small>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#pillars">Services</a></li>
+    <li><a href="#industries">Industries</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#contact" class="nav-cta">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Shenzhen, China · Est. Amora Global</p>
+    <h1 class="hero-title">Your <span class="accent">Bridge</span><br>to China</h1>
+    <p class="hero-subtitle">On-the-Ground Representation · Sourcing · Quality Control</p>
+    <div class="hero-divider"></div>
+    <p class="hero-desc">We are not a sourcing agent. We are not a middleman. We are your dedicated team in China — vetting factories, managing production, and protecting your interests every step of the way.</p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn-primary">Start Your Project</a>
+      <a href="#pillars" class="btn-secondary">Our Services</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <span class="section-eyebrow">Who We Are</span>
+        <h2 class="section-title">China expertise,<br>protecting your interests</h2>
+        <div class="section-divider"></div>
+        <p>Amora Global is your on-the-ground China operations partner. Based in Shenzhen, our bilingual team acts as your dedicated representative, handling everything from supplier discovery to pre-shipment inspections — so you receive the quality, pricing, and transparency you expect.</p>
+        <p>Whether you need a single factory or an entire supply chain built from scratch, we ensure nothing slips through the cracks. Even when you speak directly with suppliers, we stay beside you as your trusted advocate.</p>
+        <div class="about-badges">
+          <div class="badge">
+            <span class="badge-label">Based In</span>
+            <div class="badge-value">Shenzhen</div>
+          </div>
+          <div class="badge">
+            <span class="badge-label">Languages</span>
+            <div class="badge-value">EN · ZH</div>
+          </div>
+          <div class="badge">
+            <span class="badge-label">Industries</span>
+            <div class="badge-value">6+</div>
+          </div>
+          <div class="badge">
+            <span class="badge-label">Service Model</span>
+            <div class="badge-value">Retainer</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="about-box">
+          <p class="rep-title">✦ We Are Your Chinese Representative</p>
+          <div class="not-badges">
+            <span class="not-badge">✗ Sourcing Agent</span>
+            <span class="not-badge">✗ Middleman</span>
+          </div>
+          <ul class="rep-items">
+            <li>Handle everything on the ground in China</li>
+            <li>Protect your interests at every stage</li>
+            <li>Manage Chinese suppliers on your behalf</li>
+            <li>Ensure quality, timelines, pricing, and transparency</li>
+            <li>Execute what foreign clients cannot do remotely</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section id="pillars">
+  <div class="container">
+    <div class="pillars-header reveal">
+      <span class="section-eyebrow">What We Do</span>
+      <h2 class="section-title">The Three Service Pillars</h2>
+      <div class="section-divider"></div>
+      <p style="color:var(--brown);font-size:1rem;line-height:1.8;">Every engagement with Amora Global is built around three core capabilities — each one designed to give you full control over your China supply chain without being on the ground yourself.</p>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar reveal reveal-delay-1">
+        <div class="pillar-number">01</div>
+        <div class="pillar-icon">🔍</div>
+        <h3>Supplier Discovery &amp; Vetting</h3>
+        <ul>
+          <li>Sourcing 1–6 factories per month (tiered pricing)</li>
+          <li>Factory tour and audit videos</li>
+          <li>Sample ordering and comparison</li>
+          <li>Price negotiation and benchmarking</li>
+          <li>MOQ, capacity, and certification checks</li>
+        </ul>
+      </div>
+      <div class="pillar reveal reveal-delay-2">
+        <div class="pillar-number">02</div>
+        <div class="pillar-icon">⚙️</div>
+        <h3>Supplier Management &amp; Production Oversight</h3>
+        <ul>
+          <li>Full project management</li>
+          <li>Client-factory communication sync</li>
+          <li>Contract review and checks</li>
+          <li>Production timeline monitoring</li>
+          <li>Technical file transfers</li>
+          <li>Issue resolution and supplier accountability</li>
+        </ul>
+      </div>
+      <div class="pillar reveal reveal-delay-3">
+        <div class="pillar-number">03</div>
+        <div class="pillar-icon">✅</div>
+        <h3>Quality Control &amp; On-Ground Compliance</h3>
+        <ul>
+          <li>On-site QC inspections</li>
+          <li>Pre-shipment checks</li>
+          <li>Product testing and random batch checks</li>
+          <li>Packaging and labelling compliance</li>
+          <li>Dispute handling with factories in Chinese</li>
+          <li>Prevention of scams and quality degradation</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section id="industries">
+  <div class="container">
+    <div class="industries-header reveal">
+      <span class="section-eyebrow" style="color:var(--gold-light);">Who We Serve</span>
+      <h2 class="section-title">Industries We Supply</h2>
+      <div class="section-divider"></div>
+      <p style="color:rgba(255,255,255,0.65);font-size:1rem;line-height:1.8;">From hospitality fitouts to consumer electronics, our factory network and sourcing expertise spans the full breadth of manufactured goods.</p>
+    </div>
+    <div class="industries-grid">
+      <div class="industry-card reveal reveal-delay-1">
+        <div class="industry-icon">🏨</div>
+        <div class="industry-name">Hotel &amp; Hospitality</div>
+        <p>Custom amenities, furniture, linens, FF&amp;E procurement, and branded fitout products for hotels and resorts.</p>
+      </div>
+      <div class="industry-card reveal reveal-delay-2">
+        <div class="industry-icon">⚡</div>
+        <div class="industry-name">Electronics</div>
+        <p>Consumer electronics, components, PCB assembly, and specialty devices sourced from verified manufacturers.</p>
+      </div>
+      <div class="industry-card reveal reveal-delay-3">
+        <div class="industry-icon">🛍️</div>
+        <div class="industry-name">Retail</div>
+        <p>Private label goods, branded packaging, seasonal products, and retail-ready merchandise at scale.</p>
+      </div>
+      <div class="industry-card reveal reveal-delay-1">
+        <div class="industry-icon">👗</div>
+        <div class="industry-name">Fashion</div>
+        <p>Apparel, accessories, custom garments, and OEM fashion manufacturing with quality oversight.</p>
+      </div>
+      <div class="industry-card reveal reveal-delay-2">
+        <div class="industry-icon">🏠</div>
+        <div class="industry-name">Household</div>
+        <p>Home goods, décor, kitchenware, and lifestyle products sourced direct from factory.</p>
+      </div>
+      <div class="industry-card reveal reveal-delay-3">
+        <div class="industry-icon">💪</div>
+        <div class="industry-name">Fitness</div>
+        <p>Gym equipment, sports accessories, wellness products, and branded fitness goods.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <div class="pricing-header reveal">
+      <span class="section-eyebrow">Transparent Pricing</span>
+      <h2 class="section-title">Representation Plans</h2>
+      <div class="section-divider"></div>
+      <p style="color:var(--brown);font-size:1rem;line-height:1.8;">Choose a monthly retainer, a per-order commission model, or combine both. All plans include the same core services — the only variable is the number of active projects covered.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <!-- Starter -->
+      <div class="pricing-card reveal reveal-delay-1">
+        <div class="pricing-tier">Starter</div>
+        <div class="pricing-name">Starter Representation</div>
+        <div class="pricing-price">
+          <span class="amount">$1,000</span>
+          <span class="period">/month</span>
+        </div>
+        <p class="pricing-desc">Best for early-stage projects and first-time China buyers</p>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li>1 active project covered</li>
+          <li>1–2 new factory matches per month</li>
+          <li>Initial supplier vetting &amp; background checks</li>
+          <li>Negotiation support on pricing and terms</li>
+          <li>Light project communication oversight</li>
+          <li>Sample coordination and basic checks</li>
+          <li>Monthly summary report</li>
+        </ul>
+        <div class="pricing-commission">Commission: 5–8% on Amora-sourced factories</div>
+      </div>
+
+      <!-- Growth -->
+      <div class="pricing-card featured reveal reveal-delay-2">
+        <div class="pricing-badge">Most Popular</div>
+        <div class="pricing-tier">Growth</div>
+        <div class="pricing-name">Growth Partner</div>
+        <div class="pricing-price">
+          <span class="amount">$2,400</span>
+          <span class="period">/month</span>
+        </div>
+        <p class="pricing-desc">For brands scaling multiple products with ongoing support</p>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li>2 active projects covered</li>
+          <li>4–6 curated factory options per month</li>
+          <li>Deep-dive vetting &amp; video factory tours</li>
+          <li>Full production project management</li>
+          <li>Negotiation of pricing, terms, and contracts</li>
+          <li>Hands-on QA — remote and on-site</li>
+          <li>Pre-shipment checks &amp; packaging review</li>
+          <li>Priority support with dedicated manager</li>
+        </ul>
+        <div class="pricing-commission">Commission: 3–8% on Amora-sourced factories</div>
+      </div>
+
+      <!-- Enterprise -->
+      <div class="pricing-card reveal reveal-delay-3">
+        <div class="pricing-tier">Enterprise</div>
+        <div class="pricing-name">Enterprise Operations</div>
+        <div class="pricing-price">
+          <span class="amount">$5,000</span>
+          <span class="period">+/month</span>
+        </div>
+        <p class="pricing-desc">For distributors and businesses managing multiple factories</p>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li>All current, past, and future projects</li>
+          <li>Multi-factory &amp; multi-category coordination</li>
+          <li>Weekly or bi-weekly on-site inspections</li>
+          <li>Dedicated bilingual PM + sourcing team</li>
+          <li>Custom product development &amp; iteration</li>
+          <li>Ongoing cost optimization across network</li>
+          <li>Supplier performance tracking</li>
+          <li>Compliance, certifications, documentation</li>
+        </ul>
+        <div class="pricing-commission">Commission: 3–5% on Amora-sourced factories</div>
+      </div>
+    </div>
+
+    <!-- Add-ons -->
+    <div class="addons-section reveal">
+      <div class="addons-header">
+        <h3>Add-On Services</h3>
+        <span>— available on any plan</span>
+      </div>
+      <table class="addons-table">
+        <thead>
+          <tr>
+            <th>Service</th>
+            <th>Description</th>
+            <th>From</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Factory Audit<span class="sub">per factory</span></td>
+            <td>On-site visit or video audit with photos, documentation, and recommendation report</td>
+            <td>$350–$550</td>
+          </tr>
+          <tr>
+            <td>Pre-Shipment Inspection<span class="sub">per inspection</span></td>
+            <td>Random sampling, quality checks, and packaging review with full photo report</td>
+            <td>$250–$450</td>
+          </tr>
+          <tr>
+            <td>Sample Check &amp; Consolidation<span class="sub">per batch</span></td>
+            <td>Receive samples, quality comparison with photos/video, consolidated shipment to you</td>
+            <td>$80–$150</td>
+          </tr>
+          <tr>
+            <td>Negotiation &amp; Contract Review<span class="sub">per cycle</span></td>
+            <td>Pricing review, payment terms analysis, red-flag identification</td>
+            <td>$180–$300</td>
+          </tr>
+          <tr>
+            <td>Production Monitoring<span class="sub">per visit, Shenzhen</span></td>
+            <td>On-site factory visit during production with material checks and progress updates</td>
+            <td>$120–$180</td>
+          </tr>
+          <tr>
+            <td>Risk Analysis Report<span class="sub">per report</span></td>
+            <td>Factory reliability score, risk assessment, and quality history analysis</td>
+            <td>$80–$150</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="container">
+    <div class="how-header reveal">
+      <span class="section-eyebrow">The Process</span>
+      <h2 class="section-title">How It Works</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>Submit Your Request</h3>
+          <p>Tell us what you need — product type, quantity, target price, and timeline. The more detail you provide upfront, the faster we can source the right factory.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>Receive a Tailored Quote</h3>
+          <p>We source from our trusted factory network and deliver a curated shortlist with pricing, lead times, and factory audit findings so you can make an informed decision.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>Order Confirmation &amp; Production</h3>
+          <p>Once you approve and submit the deposit, we manage production on your behalf — monitoring timelines, checking materials, and resolving any issues as they arise.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h3>Pre-Shipment Inspection &amp; Delivery</h3>
+          <p>Before goods leave the factory, we conduct a thorough quality inspection. We then coordinate with freight forwarders to ensure smooth international delivery.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h3>After-Sales Support</h3>
+          <p>We remain your point of contact for follow-up questions, dispute resolution, reorders, or any unexpected issues after delivery.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section id="testimonial">
+  <div class="container" style="max-width:800px;">
+    <div class="quote-mark">"</div>
+    <p class="quote-text">Amora Global helped us supply our custom hotel amenities when no one else could. Their communication was clear, pricing was fair, and the quality exceeded expectations. We've now completed three orders with them, and counting.</p>
+    <p class="quote-author">Daniel R. — Operations Manager, LuxeStay Hotels</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <span class="section-eyebrow">Get In Touch</span>
+        <h2>Ready to optimize your supply chain?</h2>
+        <p>Whether you have a specific product in mind or want to explore how Amora Global can support your business, get in touch and we'll respond within one business day.</p>
+        <ul class="contact-details">
+          <li>
+            <div class="contact-icon">✉</div>
+            <div>
+              <span class="contact-label">Email</span>
+              <a href="mailto:victoria@amoraglobal.net" class="contact-value">victoria@amoraglobal.net</a>
+            </div>
+          </li>
+          <li>
+            <div class="contact-icon">📱</div>
+            <div>
+              <span class="contact-label">WhatsApp</span>
+              <a href="https://wa.me/34651126332" class="contact-value">+34 651 12 63 32</a>
+            </div>
+          </li>
+          <li>
+            <div class="contact-icon">💬</div>
+            <div>
+              <span class="contact-label">WeChat / Tel</span>
+              <a href="tel:+8618664909892" class="contact-value">+86 186 6490 9892</a>
+            </div>
+          </li>
+          <li>
+            <div class="contact-icon">📍</div>
+            <div>
+              <span class="contact-label">Location</span>
+              <span class="contact-value">Shenzhen, China</span>
+            </div>
+          </li>
+          <li>
+            <div class="contact-icon">🌐</div>
+            <div>
+              <span class="contact-label">Website</span>
+              <a href="https://www.amoraglobal.net" class="contact-value">www.amoraglobal.net</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="contact-form reveal reveal-delay-2">
+        <h3>Send an Enquiry</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" placeholder="Victoria">
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" placeholder="Chamberlin">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="you@company.com">
+        </div>
+        <div class="form-group">
+          <label for="industry">Industry</label>
+          <select id="industry">
+            <option value="">Select an industry...</option>
+            <option>Hotel &amp; Hospitality</option>
+            <option>Electronics</option>
+            <option>Retail</option>
+            <option>Fashion</option>
+            <option>Household</option>
+            <option>Fitness</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Tell us about your project</label>
+          <textarea id="message" placeholder="Describe your product, quantity, target price, and timeline..."></textarea>
+        </div>
+        <button class="form-submit" onclick="handleSubmit()">Send Enquiry →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#hero" class="nav-logo" style="text-decoration:none;">
+          <div class="nav-logo-mark" style="width:36px;height:36px;font-size:0.85rem;"><span>AG</span></div>
+          <div class="nav-logo-text" style="color:rgba(255,255,255,0.8);">
+            Amora Global
+            <small>Your Bridge to China</small>
+          </div>
+        </a>
+        <p>On-the-ground China operations partner — sourcing, production oversight, and quality control for global businesses.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#pillars">Supplier Discovery</a></li>
+            <li><a href="#pillars">Production Management</a></li>
+            <li><a href="#pillars">Quality Control</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Industries</h4>
+          <ul>
+            <li><a href="#industries">Hospitality</a></li>
+            <li><a href="#industries">Electronics</a></li>
+            <li><a href="#industries">Retail &amp; Fashion</a></li>
+            <li><a href="#industries">Household &amp; Fitness</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:victoria@amoraglobal.net">victoria@amoraglobal.net</a></li>
+            <li><a href="https://wa.me/34651126332">WhatsApp</a></li>
+            <li><a href="https://t.me/toridwitch">Telegram</a></li>
+            <li><a href="https://www.instagram.com/amoraglobal_net/">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Amora Global. All rights reserved. Shenzhen, China.</p>
+      <div class="footer-social">
+        <a href="https://wa.me/34651126332" title="WhatsApp">W</a>
+        <a href="https://t.me/toridwitch" title="Telegram">T</a>
+        <a href="https://discord.com/users/867822102598254632" title="Discord">D</a>
+        <a href="https://www.instagram.com/amoraglobal_net/" title="Instagram">IG</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Form submit mock
+  function handleSubmit() {
+    const email = document.getElementById('email').value;
+    const message = document.getElementById('message').value;
+    if (!email || !message) {
+      alert('Please fill in your email and message before submitting.');
+      return;
+    }
+    alert('Thank you for your enquiry! We will be in touch within one business day.\n\nFor immediate assistance, please reach us on WhatsApp: +34 651 12 63 32');
+  }
+</script>
+</body>
+</html>
